@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'stream-prime-3.0-ready-for-github.zip'
+      - 'stream-prime-3.0-fixed.zip'
       - '.github/workflows/build-apk-from-zip.yml'
   workflow_dispatch:
 
@@ -20,9 +21,11 @@ jobs:
 
       - name: Extract Android project ZIP
         run: |
-          test -f stream-prime-3.0-ready-for-github.zip
+          ZIP_FILE="stream-prime-3.0-fixed.zip"
+          if [ ! -f "$ZIP_FILE" ]; then ZIP_FILE="stream-prime-3.0-ready-for-github.zip"; fi
+          test -f "$ZIP_FILE"
           mkdir extracted
-          unzip -q stream-prime-3.0-ready-for-github.zip -d extracted
+          unzip -q "$ZIP_FILE" -d extracted
           test -f extracted/stream-prime-3.0/gradlew
           cp -a extracted/stream-prime-3.0/. .
 
